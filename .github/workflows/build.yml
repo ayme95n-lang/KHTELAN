@@ -10,11 +10,13 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Android SDK & Keystore
+      - name: Setup Android SDK & Templates
         run: |
-          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
-          ln -s /root/.local/share/godot/export_templates/*/* ~/.local/share/godot/export_templates/4.8.stable/ 2>/dev/null || true
-          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p ~/.local/share/godot/export_templates
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
+          VER=$(godot --version | cut -d'.' -f1,2,3)
+          mkdir -p ~/.local/share/godot/export_templates/$VER
+          ln -s /root/.local/share/godot/export_templates/*/* ~/.local/share/godot/export_templates/$VER/ 2>/dev/null || true
 
       - name: Build APK
         run: |
