@@ -1,0 +1,28 @@
+name: Build Android APK
+on: [push, workflow_dispatch]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Android SDK & Keystore
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
+          ln -s /root/.local/share/godot/export_templates/*/* ~/.local/share/godot/export_templates/4.8.stable/ 2>/dev/null || true
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build APK
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/KHTELAN.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHTELAN-APK
+          path: build/KHTELAN.apk
