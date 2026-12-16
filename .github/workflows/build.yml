@@ -29,25 +29,10 @@ jobs:
           EOF
           sed -i 's/4\.8/4.3/g' project.godot
           keytool -genkey -v -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          cat << EOF > export_presets.cfg
-          [preset.0]
-          name="Android"
-          platform="Android"
-          runnable=true
-          export_filter="all_resources"
-          export_path="build/KHTELAN.apk"
-          [preset.0.options]
-          gradle_build/use_gradle_build=false
-          gradle_build/export_format=0
-          package/unique_name="com.khtelan.game"
-          package/name="KHTELAN"
-          package/signed=true
-          keystore/debug="$GITHUB_WORKSPACE/debug.keystore"
-          keystore/debug_user="androiddebugkey"
-          keystore/debug_password="android"
-          permissions/internet=true
-          permissions/record_audio=true
-          EOF
+          sed -i 's|export_filter="[^"]*"|export_filter="all_resources"|' export_presets.cfg
+          sed -i 's|export_path=""|export_path="build/KHTELAN.apk"|' export_presets.cfg
+          sed -i 's|package/unique_name="[^"]*"|package/unique_name="com.khtelan.game"|' export_presets.cfg
+          sed -i 's|package/name=""|package/name="KHTELAN"|' export_presets.cfg
 
       - name: Export Android APK
         run: |
