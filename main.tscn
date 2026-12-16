@@ -1,0 +1,337 @@
+[gd_scene format=3 uid="uid://xajcefwa1gbs"]
+
+[ext_resource type="Script" uid="uid://wnwhmw1b0bh4" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://k74nwkigoj5b" path="res://joystick.gd" id="4_joy"]
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_1"]
+
+[sub_resource type="RectangleShape2D" id="TouchShape_Hide"]
+size = Vector2(140, 90)
+
+[node name="Main" type="Node2D" unique_id=2110545314]
+script = ExtResource("1_main")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=882046997]
+_spawnable_scenes = PackedStringArray("res://player.tscn")
+spawn_path = NodePath("..")
+
+[node name="MicPlayer" type="AudioStreamPlayer" parent="." unique_id=1692652765]
+stream = SubResource("AudioStreamMicrophone_1")
+
+[node name="VoiceOutput" type="AudioStreamPlayer" parent="." unique_id=972872758]
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=283203268]
+
+[node name="MapHouse1" type="Node2D" parent="." unique_id=1835761532]
+
+[node name="MapHouse2" type="Node2D" parent="." unique_id=482032918]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1602461910]
+
+[node name="MenuPanel" type="PanelContainer" parent="CanvasLayer" unique_id=1006123785]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -210.0
+offset_right = 220.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuPanel" unique_id=1961564920]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=1305389662]
+layout_mode = 2
+text = "KHTELAN - النسخة الكاملة"
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=122280770]
+layout_mode = 2
+text = "لاعب"
+placeholder_text = "اسم اللاعب"
+
+[node name="IPInput" type="LineEdit" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=888512562]
+layout_mode = 2
+text = "127.0.0.1"
+placeholder_text = "عنوان السيرفر (IP)"
+
+[node name="ModeOption" type="OptionButton" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=768098504]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "النمط العادي"
+popup/item_0/id = 0
+popup/item_1/text = "نمط حي الجميع"
+popup/item_1/id = 1
+
+[node name="MapOption" type="OptionButton" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=1414865038]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "الخريطة 1: البيت الكبير"
+popup/item_0/id = 0
+popup/item_1/text = "الخريطة 2: القصر المغلق"
+popup/item_1/id = 1
+
+[node name="HostButton" type="Button" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=195277070]
+layout_mode = 2
+text = "إنشاء غرفة وبدء اللعب"
+
+[node name="JoinButton" type="Button" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=1184256254]
+layout_mode = 2
+text = "انضمام لغرفة أونلاين (Join)"
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer/MenuPanel/VBoxContainer" unique_id=522956737]
+layout_mode = 2
+text = "جاهز للعب..."
+horizontal_alignment = 1
+
+[node name="KickPanel" type="PanelContainer" parent="CanvasLayer" unique_id=970147960]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/KickPanel" unique_id=498830750]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CanvasLayer/KickPanel/VBox" unique_id=1372344166]
+layout_mode = 2
+text = "إدارة الغرفة - إخراج لاعب"
+horizontal_alignment = 1
+
+[node name="PlayersList" type="VBoxContainer" parent="CanvasLayer/KickPanel/VBox" unique_id=1187626369]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CloseKickBtn" type="Button" parent="CanvasLayer/KickPanel/VBox" unique_id=495653218]
+layout_mode = 2
+text = "إغلاق"
+
+[node name="ReportPanel" type="PanelContainer" parent="CanvasLayer" unique_id=1217612385]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -130.0
+offset_right = 180.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/ReportPanel" unique_id=702730917]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CanvasLayer/ReportPanel/VBox" unique_id=1750260236]
+layout_mode = 2
+text = "الإبلاغ عن لاعب مخالف"
+horizontal_alignment = 1
+
+[node name="TargetInput" type="LineEdit" parent="CanvasLayer/ReportPanel/VBox" unique_id=36616255]
+layout_mode = 2
+placeholder_text = "اسم اللاعب"
+
+[node name="ReasonInput" type="LineEdit" parent="CanvasLayer/ReportPanel/VBox" unique_id=233094633]
+layout_mode = 2
+placeholder_text = "سبب البلاغ (غش / إساءة)"
+
+[node name="SubmitBtn" type="Button" parent="CanvasLayer/ReportPanel/VBox" unique_id=1881842668]
+layout_mode = 2
+text = "إرسال البلاغ"
+
+[node name="CloseBtn" type="Button" parent="CanvasLayer/ReportPanel/VBox" unique_id=471014211]
+layout_mode = 2
+text = "إغلاق"
+
+[node name="ResultsPanel" type="PanelContainer" parent="CanvasLayer" unique_id=635970176]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -170.0
+offset_right = 220.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/ResultsPanel" unique_id=15918110]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="ResultsLabel" type="Label" parent="CanvasLayer/ResultsPanel/VBox" unique_id=1868792349]
+layout_mode = 2
+text = "النتائج"
+horizontal_alignment = 1
+
+[node name="NextRoundBtn" type="Button" parent="CanvasLayer/ResultsPanel/VBox" unique_id=1734790377]
+layout_mode = 2
+text = "بدء جولة جديدة (تبديل الخريطة)"
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=1024634091]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+mouse_filter = 2
+
+[node name="DarknessOverlay" type="ColorRect" parent="CanvasLayer/HUD" unique_id=366308981]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.06, 0.35)
+
+[node name="TopInfo" type="Label" parent="CanvasLayer/HUD" unique_id=871666040]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 680.0
+offset_bottom = 85.0
+text = "الوقت: 150 | النمط: العادي | الخريطة: البيت الكبير"
+
+[node name="PrepBanner" type="Label" parent="CanvasLayer/HUD" unique_id=233357052]
+visible = false
+layout_mode = 0
+offset_left = 400.0
+offset_top = 85.0
+offset_right = 880.0
+offset_bottom = 125.0
+text = "فترة الاختباء والانتظار! ينطلق الباحث بعد: 30 ثانية"
+horizontal_alignment = 1
+
+[node name="QuestPanel" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=2081163223]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 45.0
+offset_right = 1240.0
+offset_bottom = 95.0
+
+[node name="QuestLabel" type="Label" parent="CanvasLayer/HUD/QuestPanel" unique_id=576451671]
+layout_mode = 2
+text = "المهمة: جاري التحميل..."
+horizontal_alignment = 1
+
+[node name="ReportBtn" type="Button" parent="CanvasLayer/HUD" unique_id=1508987940]
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 105.0
+offset_right = 1240.0
+offset_bottom = 145.0
+focus_mode = 0
+text = "إبلاغ عن لاعب"
+
+[node name="VoiceBtn" type="Button" parent="CanvasLayer/HUD" unique_id=1434573133]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 105.0
+offset_right = 1075.0
+offset_bottom = 145.0
+focus_mode = 0
+toggle_mode = true
+text = "الميكروفون: مغلق"
+
+[node name="KickBtn" type="Button" parent="CanvasLayer/HUD" unique_id=1129067365]
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 155.0
+offset_right = 1240.0
+offset_bottom = 195.0
+focus_mode = 0
+text = "إخراج لاعب"
+
+[node name="ChatBox" type="VBoxContainer" parent="CanvasLayer/HUD" unique_id=799322794]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 90.0
+offset_right = 340.0
+offset_bottom = 260.0
+
+[node name="ChatLog" type="RichTextLabel" parent="CanvasLayer/HUD/ChatBox" unique_id=643072974]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/HUD/ChatBox" unique_id=462472205]
+layout_mode = 2
+
+[node name="ChatInput" type="LineEdit" parent="CanvasLayer/HUD/ChatBox/HBox" unique_id=1218093040]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "اكتب رسالة..."
+
+[node name="SendBtn" type="Button" parent="CanvasLayer/HUD/ChatBox/HBox" unique_id=1385530352]
+layout_mode = 2
+focus_mode = 0
+text = "إرسال"
+
+[node name="TouchControls" type="Control" parent="CanvasLayer/HUD" unique_id=79584916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="CanvasLayer/HUD/TouchControls" unique_id=1707413971]
+anchors_preset = 0
+offset_left = 70.0
+offset_top = 460.0
+offset_right = 250.0
+offset_bottom = 640.0
+layout_direction = 2
+mouse_filter = 2
+script = ExtResource("4_joy")
+
+[node name="BtnHide" type="TouchScreenButton" parent="CanvasLayer/HUD/TouchControls" unique_id=347143004]
+position = Vector2(1120, 540)
+shape = SubResource("TouchShape_Hide")
+action = "hide_action"
+
+[node name="BGHide" type="ColorRect" parent="CanvasLayer/HUD/TouchControls/BtnHide" unique_id=426761682]
+offset_left = -70.0
+offset_top = -45.0
+offset_right = 70.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2, 0.6, 1, 0.4)
+
+[node name="LabelHide" type="Label" parent="CanvasLayer/HUD/TouchControls/BtnHide" unique_id=965883627]
+offset_left = -70.0
+offset_top = -45.0
+offset_right = 70.0
+offset_bottom = 45.0
+text = "اختباء"
+horizontal_alignment = 1
+vertical_alignment = 1
