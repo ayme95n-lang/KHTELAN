@@ -10,13 +10,30 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Setup Android SDK & Templates
+      - name: Configure Keystore & Presets
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
-          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/ 2>/dev/null || true
-          VER=$(godot --version | cut -d'.' -f1,2,3)
-          mkdir -p ~/.local/share/godot/export_templates/$VER
-          ln -s /root/.local/share/godot/export_templates/*/* ~/.local/share/godot/export_templates/$VER/ 2>/dev/null || true
+          sed -i 's/4\.8/4.3/g' project.godot
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat << 'EOF' > export_presets.cfg
+          [preset.0]
+          name="Android"
+          platform="Android"
+          runnable=true
+          export_filter="all_resources"
+          export_path="build/KHTELAN.apk"
+
+          [preset.0.options]
+          gradle_build/use_gradle_build=false
+          gradle_build/export_format=0
+          package/unique_name="com.khtelan.game"
+          package/name="KHTELAN"
+          package/signed=true
+          keystore/debug="debug.keystore"
+          keystore/debug_user="androiddebugkey"
+          keystore/debug_password="android"
+          permissions/internet=true
+          permissions/record_audio=true
+          EOF
 
       - name: Build APK
         run: |
